@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper Wellness · Massage &amp; Bodywork (Sample Website)</title>
+<meta name="description" content="Sample massage studio website designed by Pranav Innovates Studio. Juniper Wellness is a fictional business.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#231a12;--soft:#6b5a48;--cream:#fbf7f1;--sand:#f1eadf;--line:#e6ddcf;--sage:#2f5b46;--sage2:#e7efe9;--gold:#b5873f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.demo{background:var(--ink);color:#efe6d6;font-size:13px;text-align:center;padding:9px 16px}
+.demo a{color:#f1d9a4;text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:30px;letter-spacing:-.3px}
+.logo span{color:var(--sage);font-style:italic}
+.links{display:flex;gap:30px;font-size:15px;font-weight:600;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sage);color:#fff;font-weight:700;font-size:15px;padding:13px 24px;border-radius:40px;border:none;cursor:pointer;transition:.2s}
+.btn:hover{background:#244a39;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--sage);border:1.5px solid var(--sage)}
+.btn.ghost:hover{background:var(--sage2)}
+.menu-btn{display:none;background:none;border:none;font-size:26px;cursor:pointer}
+/* hero */
+.hero{padding:84px 0 72px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-180px;top:-140px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#e3ece5 0%,rgba(227,236,229,0) 70%)}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
+.eyebrow{font-size:13px;letter-spacing:.22em;font-weight:700;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(54px,7vw,92px);line-height:.98;letter-spacing:-1.5px;margin:18px 0 22px}
+h1 em{color:var(--sage)}
+.lead{font-size:19px;color:var(--soft);max-width:520px}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap;font-size:14px;color:var(--soft);font-weight:600}
+.trust b{color:var(--ink)}
+.stars{color:#c99a3b;letter-spacing:2px}
+.quick{background:#fff;border-radius:22px;padding:30px;box-shadow:0 30px 70px rgba(60,40,20,.12);border:1px solid var(--line)}
+.quick h3{font-size:30px}
+.quick p{font-size:14px;color:var(--soft);margin-top:2px}
+.qrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.qrow:last-of-type{border:none}
+.qrow b{font-weight:700}.qrow span{color:var(--soft);font-size:14px}
+.next{margin-top:14px;background:var(--sage2);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--sage);font-weight:700}
+/* sections */
+section{padding:88px 0}
+.shead{text-align:center;max-width:640px;margin:0 auto 46px}
+.shead h2{font-size:clamp(40px,5vw,58px);line-height:1.02;margin-top:12px}
+.shead h2 em{color:var(--sage)}
+.shead p{color:var(--soft);margin-top:12px;font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(60,40,20,.10)}
+.ic{width:52px;height:52px;border-radius:16px;background:var(--sage2);display:grid;place-items:center;font-size:24px}
+.card h3{font-size:30px;margin:18px 0 6px}
+.card p{color:var(--soft);font-size:15px}
+.price{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.price span{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:30px;padding:6px 14px}
+.sand{background:var(--sand)}
+/* booking */
+.book{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.book .info h2{font-size:56px;line-height:1.02}
+.book .info h2 em{color:var(--sage)}
+.book .info p{color:var(--soft);margin:14px 0 22px;font-size:17px}
+.steps{list-style:none;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:center;font-weight:600}
+.steps i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid var(--sage);color:var(--sage);display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.widget{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(60,40,20,.10)}
+.wl{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--gold);margin:4px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:.15s;background:#fff;text-align:left;font-family:inherit}
+.opt b{display:block;font-size:15px}.opt span{font-size:13px;color:var(--soft)}
+.opt.on{border-color:var(--sage);background:var(--sage2)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{border:1.5px solid var(--line);border-radius:12px;padding:8px 0;text-align:center;cursor:pointer;background:#fff;font-family:inherit}
+.day small{display:block;font-size:11px;color:var(--soft);font-weight:700;letter-spacing:.08em}
+.day b{font-size:18px}
+.day.on{border-color:var(--sage);background:var(--sage);color:#fff}.day.on small{color:#dfeee5}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time{border:1.5px solid var(--line);border-radius:10px;padding:9px 0;font-weight:700;font-size:14px;cursor:pointer;background:#fff;font-family:inherit}
+.time.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.time:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--sage)}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.sum div{font-size:14px;color:var(--soft)}.sum b{color:var(--ink)}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok .check{width:64px;height:64px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:30px;margin:0 auto 14px}
+.ok h3{font-size:34px}.ok p{color:var(--soft)}
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:26px;background:linear-gradient(160deg,#e3ece5,#cfdcd2);display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait .mono{font-family:"Instrument Serif",serif;font-size:150px;color:var(--sage);opacity:.85}
+.portrait .badge{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:16px;padding:12px 16px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.about h2{font-size:56px;line-height:1.02}.about h2 em{color:var(--sage)}
+.about p{color:var(--soft);font-size:17px;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.facts b{font-family:"Instrument Serif",serif;font-size:36px;font-weight:400;display:block;line-height:1}
+.facts span{font-size:13px;color:var(--soft);font-weight:600}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.rev p{font-family:"Instrument Serif",serif;font-size:23px;line-height:1.3;margin:12px 0 16px}
+.rev small{font-weight:700;color:var(--soft)}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.cbox h3{font-size:34px}
+.hours{list-style:none;margin:16px 0}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours li span{color:var(--soft)}
+.map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:380px;position:relative}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.8)}
+form.msg{display:grid;gap:10px;margin-top:16px}
+.sent{display:none;color:var(--sage);font-weight:700;margin-top:8px}
+footer{background:var(--ink);color:#d9cfbf;padding:46px 0;font-size:14px}
+.fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#fff;font-size:28px}
+footer .logo span{color:#b9d3c3}
+.credit{color:#a99c88}.credit a{color:#f1d9a4;text-decoration:underline}
+.mbar{display:none}
+@media (max-width:900px){
+ .links,.nav .btn{display:none}.menu-btn{display:block}
+ .links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line)}
+ .links.open a{padding:16px 28px;border-top:1px solid var(--line)}
+ .hgrid,.book,.about,.contact{grid-template-columns:1fr}
+ .svc,.revs{grid-template-columns:1fr}
+ .hero{padding:48px 0}
+ section{padding:64px 0}
+ .times{grid-template-columns:repeat(3,1fr)}
+ .fields{grid-template-columns:1fr}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+ .mbar a{flex:1;justify-content:center}
+ footer{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sample website by <a href="https://pranavinnovates.com" target="_blank" rel="noopener">Pranav Innovates Studio</a>. Juniper Wellness is a fictional business for demonstration.</div>
+<header><div class="wrap nav">
+ <a href="#top" class="logo serif">Juniper <span>Wellness</span></a>
+ <nav class="links" id="links"><a href="#services">Services</a><a href="#book">Book</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+ <a href="#book" class="btn">Book a session</a>
+ <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hgrid">
+ <div>
+  <div class="eyebrow">Massage &amp; Bodywork · Licensed therapists</div>
+  <h1 class="serif">Feel better.<br>Book <em>in seconds.</em></h1>
+  <p class="lead">Deep tissue, Swedish, prenatal and sports massage in a calm, private studio. Choose your session and time online, no phone tag.</p>
+  <div class="cta"><a href="#book" class="btn">Book your session →</a><a href="#services" class="btn ghost">See services &amp; rates</a></div>
+  <div class="trust"><span><span class="stars">★★★★★</span> <b>4.9</b> from 212 reviews</span><span><b>Licensed</b> massage therapists</span><span><b>Same-week</b> availability</span></div>
+ </div>
+ <div class="quick">
+  <h3 class="serif">Today at Juniper</h3><p>Openings update in real time</p>
+  <div class="qrow"><b>Deep tissue · 60 min</b><span>$95</span></div>
+  <div class="qrow"><b>Swedish relaxation · 60 min</b><span>$85</span></div>
+  <div class="qrow"><b>Prenatal · 60 min</b><span>$90</span></div>
+  <div class="next">Next opening: today at 3:00 PM</div>
+ </div>
+</div></div>
+
+<section id="services" class="sand"><div class="wrap">
+ <div class="shead"><div class="eyebrow">Services &amp; rates</div><h2 class="serif">Sessions shaped <em>around you</em></h2><p>Every session starts with a short check-in about what your body needs today.</p></div>
+ <div class="svc">
+  <div class="card"><div class="ic">🌿</div><h3 class="serif">Deep tissue</h3><p>Slow, focused pressure for chronic tension in the neck, shoulders and back.</p><div class="price"><span>60 min · $95</span><span>90 min · $135</span></div></div>
+  <div class="card"><div class="ic">🕊️</div><h3 class="serif">Swedish relaxation</h3><p>Long, flowing strokes to calm the nervous system and help you fully unwind.</p><div class="price"><span>60 min · $85</span><span>90 min · $120</span></div></div>
+  <div class="card"><div class="ic">🤍</div><h3 class="serif">Prenatal</h3><p>Side-lying comfort and gentle techniques for every stage of pregnancy.</p><div class="price"><span>60 min · $90</span></div></div>
+  <div class="card"><div class="ic">🏃</div><h3 class="serif">Sports recovery</h3><p>Targeted work and stretching for runners, lifters and weekend athletes.</p><div class="price"><span>60 min · $100</span></div></div>
+  <div class="card"><div class="ic">🔥</div><h3 class="serif">Hot stone</h3><p>Warm basalt stones melt tension and deepen relaxation.</p><div class="price"><span>75 min · $115</span></div></div>
+  <div class="card"><div class="ic">🎁</div><h3 class="serif">Gift cards</h3><p>Give someone an hour of calm. Available for any service or amount.</p><div class="price"><span>From $50</span></div></div>
+ </div>
+</div></section>
+
+<section id="book"><div class="wrap book">
+ <div class="info">
+  <div class="eyebrow">Online booking</div>
+  <h2 class="serif">Book in under <em>a minute</em></h2>
+  <p>Clients choose a service and time on their own, any time of day, so the therapist isn't answering calls between sessions.</p>
+  <ul class="steps"><li><i>1</i>Choose your session</li><li><i>2</i>Pick a day and time</li><li><i>3</i>Get an instant confirmation</li></ul>
+ </div>
+ <div class="widget" id="widget">
+  <div id="flow">
+   <div class="wl">1 · SESSION</div>
+   <div class="opts" id="opts"></div>
+   <div class="wl" style="margin-top:20px">2 · DAY</div>
+   <div class="days" id="days"></div>
+   <div class="wl" style="margin-top:20px">3 · TIME</div>
+   <div class="times" id="times"></div>
+   <div class="wl" style="margin-top:20px">4 · YOUR DETAILS</div>
+   <div class="fields"><input id="nm" placeholder="Full name"><input id="ph" placeholder="Phone number"></div>
+   <div class="sum"><div id="summary">Choose a time to continue</div><button class="btn" onclick="confirmBook()">Confirm booking</button></div>
+  </div>
+  <div class="ok" id="ok"><div class="check">✓</div><h3 class="serif">You're booked!</h3><p id="okmsg"></p><p style="margin-top:10px;font-size:13px">This is a demo, so no booking was actually made.</p><button class="btn ghost" style="margin-top:18px" onclick="resetBook()">Book another</button></div>
+ </div>
+</div></section>
+
+<section id="about" class="sand"><div class="wrap about">
+ <div class="portrait"><div class="mono">JW</div><div class="badge">⭐ Voted favorite local massage studio</div></div>
+ <div>
+  <div class="eyebrow">About the studio</div>
+  <h2 class="serif">Small studio, <em>big care</em></h2>
+  <p>Juniper Wellness is a quiet, two-room studio run by licensed massage therapists who believe great bodywork should be easy to book and easy to afford. No upsells, no rushing, just an hour that's fully yours.</p>
+  <p>We specialize in pain relief for desk workers, prenatal care and recovery for active people.</p>
+  <div class="facts"><div><b>12</b><span>years in practice</span></div><div><b>4,000+</b><span>sessions given</span></div><div><b>4.9★</b><span>average rating</span></div></div>
+ </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+ <div class="shead"><div class="eyebrow">Reviews</div><h2 class="serif">What clients <em>are saying</em></h2></div>
+ <div class="revs">
+  <div class="rev"><span class="stars">★★★★★</span><p>"Booking took thirty seconds and the deep tissue session fixed a shoulder I'd been ignoring for months."</p><small>Sample review · Maria L.</small></div>
+  <div class="rev"><span class="stars">★★★★★</span><p>"The prenatal massage was the best hour of my third trimester. So calm, so careful."</p><small>Sample review · Danielle R.</small></div>
+  <div class="rev"><span class="stars">★★★★★</span><p>"I run marathons and this is the only place I trust for recovery work. Easy to book every week."</p><small>Sample review · Chris T.</small></div>
+ </div>
+</div></section>
+
+<section id="contact" class="sand"><div class="wrap">
+ <div class="shead"><div class="eyebrow">Visit us</div><h2 class="serif">Find <em>the studio</em></h2></div>
+ <div class="contact">
+  <div class="cbox">
+   <h3 class="serif">Juniper Wellness</h3>
+   <p style="color:var(--soft)">123 Main Street, Suite 4 · Your City<br>(555) 010-0142 · hello@juniperwellness.example</p>
+   <ul class="hours"><li>Monday – Friday<span>9:00 AM – 7:00 PM</span></li><li>Saturday<span>9:00 AM – 5:00 PM</span></li><li>Sunday<span>Closed</span></li></ul>
+   <form class="msg" onsubmit="event.preventDefault();document.getElementById('sent').style.display='block';this.reset()">
+    <input placeholder="Your name" required><input placeholder="Email or phone" required><textarea rows="3" placeholder="How can we help?"></textarea>
+    <button class="btn" type="submit">Send message</button>
+    <div class="sent" id="sent">Thanks! This is a demo, so no message was sent.</div>
+   </form>
+  </div>
+  <div class="map"><iframe loading="lazy" title="Map" src="https://www.google.com/maps?q=Main+Street+Park&z=14&output=embed"></iframe></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap fgrid">
+ <div><div class="logo serif">Juniper <span>Wellness</span></div><div style="margin-top:6px">Massage &amp; bodywork · Open 6 days a week</div></div>
+ <div class="credit">Sample website designed and built by <a href="https://pranavinnovates.com" target="_blank" rel="noopener">Pranav Innovates Studio</a></div>
+</div></footer>
+<div class="mbar"><a href="#book" class="btn">Book a session</a><a href="#contact" class="btn ghost" style="background:#fff">Directions</a></div>
+
+<script>
+const S=[["Deep tissue","60 min · $95"],["Swedish","60 min · $85"],["Prenatal","60 min · $90"],["Sports recovery","60 min · $100"]];
+const T=["9:00 AM","10:30 AM","12:00 PM","1:30 PM","3:00 PM","4:30 PM","6:00 PM","7:00 PM"];
+let st={s:0,d:0,t:null};
+const days=[];const now=new Date();for(let i=0;days.length<5;i++){const d=new Date(now);d.setDate(now.getDate()+i);if(d.getDay()!==0)days.push(d)}
+function render(){
+ document.getElementById('opts').innerHTML=S.map((x,i)=>`<button class="opt ${i==st.s?'on':''}" onclick="st.s=${i};render()"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');
+ document.getElementById('days').innerHTML=days.map((d,i)=>`<button class="day ${i==st.d?'on':''}" onclick="st.d=${i};st.t=null;render()"><small>${d.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()}</small><b>${d.getDate()}</b></button>`).join('');
+ const busy=[(st.d*3+1)%8,(st.d*5+4)%8];
+ document.getElementById('times').innerHTML=T.map((t,i)=>`<button class="time ${i===st.t?'on':''}" ${busy.includes(i)?'disabled':''} onclick="st.t=${i};render()">${t}</button>`).join('');
+ const d=days[st.d].toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+ document.getElementById('summary').innerHTML=st.t===null?'Choose a time to continue':`<b>${S[st.s][0]}</b> · ${d} at <b>${T[st.t]}</b>`;
+}
+function confirmBook(){
+ if(st.t===null){document.getElementById('summary').innerHTML='<b style="color:#b3261e">Please choose a time first</b>';return}
+ const n=document.getElementById('nm').value.trim()||'there';
+ const d=days[st.d].toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ document.getElementById('okmsg').textContent=`Thanks ${n}! ${S[st.s][0]} (${S[st.s][1]}) on ${d} at ${T[st.t]}.`;
+ document.getElementById('flow').style.display='none';document.getElementById('ok').style.display='block';
+}
+function resetBook(){st={s:0,d:0,t:null};document.getElementById('flow').style.display='block';document.getElementById('ok').style.display='none';render()}
+render();
+document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+</script>
+</body>
+</html>
